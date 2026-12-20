@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "version": "2026.12.20-01",
+  "intro": "디셉티콘(Decepticon, Apache-2.0) 스킬에 붙은 MITRE 기법 번호와 MITRE ATT&CK Mobile·ATLAS를 바탕으로, 폰 사용자에게 실제로 닿는 공격만 골라 이 앱의 점검 항목으로 바꾼 목록이에요. 디셉티콘의 공격 기능은 실행하지 않고, 기법 목록만 참고해요. [구현]은 0.1에 들어간 것, [계획]은 아직 없는 것이에요.",
+  "rules": [
+    {
+      "title": "스미싱 링크·피싱 사이트",
+      "status": "구현",
+      "attack": "택배·기관·은행을 사칭한 문자로 가짜 사이트나 악성 앱 설치 링크를 보내요. AI로 쓴 자연스러운 문장 때문에 오탈자로 구분하기 어려워졌어요.",
+      "check": "링크·문자 검사: URLhaus 대조, APK 직접 다운로드, 단축 URL, IP 주소, 퓨니코드, 은행·택배·공공기관 사칭 도메인을 찾아요. 링크는 열지 않아요.",
+      "mitre": [
+        "T1660",
+        "AML.T0052",
+        "AML.T0052.000"
+      ],
+      "decepticon": [
+        "standard/phisher/lookalike-domain",
+        "standard/phisher/pretext-engineering",
+        "shared/adversary-emulation/kimsuky"
+      ]
+    },
+    {
+      "title": "문자 인증번호 가로채기",
+      "status": "구현",
+      "attack": "악성 앱이 문자 읽기 권한으로 은행·본인인증 번호를 몰래 빼 가요.",
+      "check": "앱 검사: 문자 읽기·받기 권한이 허용된 앱, 특히 공식 마켓 밖에서 설치된 앱을 높게 표시해요.",
+      "mitre": [
+        "T1636.004"
+      ],
+      "decepticon": [
+        "shared/adversary-emulation/dark-caracal"
+      ]
+    },
+    {
+      "title": "알림 엿보기",
+      "status": "구현",
+      "attack": "알림 읽기 권한으로 메신저·인증번호 알림을 수집해요.",
+      "check": "앱 검사: 알림 읽기가 켜진 앱을 표시해요.",
+      "mitre": [
+        "T1517"
+      ],
+      "decepticon": [
+        "standard/mobile",
+        "standard/mobile/android"
+      ]
+    },
+    {
+      "title": "접근성 악용·가짜 로그인 화면",
+      "status": "구현",
+      "attack": "접근성 서비스로 화면을 읽고 대신 누르거나, 은행 앱 위에 가짜 입력창을 덮어 비밀번호를 훔쳐요.",
+      "check": "앱 검사: 접근성 서비스가 켜진 앱, 다른 앱 위에 그리기 권한을 요청한 앱을 표시해요.",
+      "mitre": [
+        "T1417.002",
+        "T1516"
+      ],
+      "decepticon": [
+        "shared/adversary-emulation/dark-caracal"
+      ]
+    },
+    {
+      "title": "기기 관리자로 삭제 방해",
+      "status": "구현",
+      "attack": "기기 관리자 권한을 얻어 사용자가 앱을 지우지 못하게 해요.",
+      "check": "앱 검사: 기기 관리자로 등록된 앱을 표시하고, 앱 정보 화면으로 바로 보내요.",
+      "mitre": [
+        "T1626.001"
+      ],
+      "decepticon": []
+    },
+    {
+      "title": "공식 마켓 밖 설치·추가 코드 내려받기",
+      "status": "구현",
+      "attack": "문자 링크로 받은 APK를 설치하게 하고, 설치 뒤 악성 코드를 더 내려받아요.",
+      "check": "앱 검사: 설치 경로가 공식 마켓이 아닌 앱, 다른 앱 설치 권한을 가진 앱을 표시해요. 파일 검사: 저장공간의 APK 파일을 보여 줘요.",
+      "mitre": [
+        "T1407",
+        "T1418"
+      ],
+      "decepticon": [
+        "standard/reverser/android-malware",
+        "standard/mobile/android/il2cpp"
+      ]
+    },
+    {
+      "title": "이미 알려진 악성 앱·파일",
+      "status": "구현",
+      "attack": "같은 악성 파일이 여러 사람에게 그대로 뿌려져요.",
+      "check": "설치된 앱의 설치 파일과 저장공간 파일의 SHA-256을 MalwareBazaar 목록과 비교해요 (abuse.ch 무료 키 필요).",
+      "mitre": [],
+      "decepticon": [
+        "standard/reverser/android-malware"
+      ]
+    },
+    {
+      "title": "AI 앱 사칭 악성앱",
+      "status": "구현",
+      "attack": "'AI 비서', 'GPT', 'AI 투자' 같은 이름으로 위장해 설치를 유도해요.",
+      "check": "앱 검사: AI 관련 이름인데 공식 마켓 밖 설치이거나 위험 권한이 함께 있는 앱을 표시해요.",
+      "mitre": [
+        "T1655.001",
+        "AML.T0073"
+      ],
+      "decepticon": [
+        "plugins/llm-redteam/t08-deception"
+      ]
+    },
+    {
+      "title": "패치 안 된, 실제 공격에 쓰인 취약점",
+      "status": "구현",
+      "attack": "이미 공격에 쓰이고 있는 안드로이드·삼성·칩셋 취약점으로 권한을 빼앗아요.",
+      "check": "매일 CISA KEV를 받아, 이 폰의 보안 패치 날짜보다 늦게 등록된 모바일 취약점이 있으면 알려 줘요 (날짜 비교라 추정이에요).",
+      "mitre": [
+        "T1404"
+      ],
+      "decepticon": [
+        "standard/reverser/android-malware"
+      ]
+    },
+    {
+      "title": "숨은 지시문 (AI 에이전트 프롬프트 주입)",
+      "status": "구현",
+      "attack": "사람 눈에 안 보이는 글자로 AI 비서에게 몰래 지시를 넣어, 요약·답장·실행을 조작해요.",
+      "check": "링크·문자 검사: 보이지 않는 유니코드 태그 문자와 폭 0 문자를 찾아 알려 줘요.",
+      "mitre": [
+        "AML.T0051",
+        "AML.T0051.001"
+      ],
+      "decepticon": [
+        "plugins/llm-redteam/t01-prompt-injection",
+        "plugins/llm-redteam/t11-agentic-exploit"
+      ]
+    },
+    {
+      "title": "새 AI 공격 기법 소식",
+      "status": "구현",
+      "attack": "AI를 노리거나 AI를 이용한 공격 기법이 계속 추가돼요.",
+      "check": "매일 MITRE ATLAS 새 버전을 확인해 새로 추가된 기법 이름을 보여 줘요. KrCERT 보안 공지도 함께 받아요.",
+      "mitre": [
+        "MITRE ATLAS"
+      ],
+      "decepticon": [
+        "plugins/llm-redteam"
+      ]
+    },
+    {
+      "title": "딥보이스·딥페이크 보이스피싱",
+      "status": "계획",
+      "attack": "가족·수사기관 목소리를 흉내 낸 전화로 송금이나 앱 설치를 요구해요.",
+      "check": "폰 앱이 통화 음성을 분석하는 건 권한·정책상 어려워요. 대신 통화 뒤 앱 설치 요구가 오면 경고하는 방식을 검토 중이에요.",
+      "mitre": [
+        "AML.T0088",
+        "AML.T0052.001"
+      ],
+      "decepticon": [
+        "plugins/llm-redteam/t15-human-ai-coupling"
+      ]
+    },
+    {
+      "title": "QR 피싱",
+      "status": "계획",
+      "attack": "QR 코드 안에 피싱 주소를 숨겨 문자 필터를 피해요.",
+      "check": "지금은 QR을 찍은 뒤 나온 주소를 링크 검사에 붙여 넣어야 해요. 카메라 QR 검사는 다음 버전 후보예요.",
+      "mitre": [
+        "T1660"
+      ],
+      "decepticon": [
+        "standard/phisher/quishing"
+      ]
+    },
+    {
+      "title": "유심 복제·SIM 스와핑",
+      "status": "계획",
+      "attack": "통신사를 속여 번호를 다른 유심으로 옮긴 뒤 인증 문자를 받아요.",
+      "check": "폰 안에서는 감지하기 어려워요. 통신사 유심 보호 서비스 가입 안내를 넣을 예정이에요.",
+      "mitre": [
+        "T1451"
+      ],
+      "decepticon": [
+        "shared/adversary-emulation/scattered-spider"
+      ]
+    }
+  ],
+  "signals": {
+    "ai_name_words": [],
+    "url_shorteners": [],
+    "abused_tlds": [],
+    "brand_lookalikes": [],
+    "risky_permissions": []
+  }
+}

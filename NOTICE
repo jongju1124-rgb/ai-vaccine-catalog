@@ -1,0 +1,11 @@
+AI 백신 가드 (시험판)
+
+이 앱의 공격 유형 목록(app/assets/catalog.json, docs/decepticon_index.json)은
+다음 공개 자료의 메타데이터(스킬 이름, 설명 첫 줄, MITRE 기법 번호)를 참고해 만들었습니다.
+코드나 공격 기능은 가져오거나 실행하지 않았습니다.
+
+- Decepticon, BitterSecurity (https://github.com/BitterSecurity/Decepticon), Apache License 2.0
+- MITRE ATT&CK Mobile (https://github.com/mitre-attack/attack-stix-data), © The MITRE Corporation
+- MITRE ATLAS (https://github.com/mitre-atlas/atlas-data), © The MITRE Corporation
+- CISA Known Exploited Vulnerabilities (https://github.com/cisagov/kev-data)
+- abuse.ch MalwareBazaar / URLhaus (사용자가 발급한 키로 앱이 직접 받음)
