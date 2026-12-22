@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-22T06:55:40Z",
+ "files": {
+  "krcert-notice.xml": {
+   "sha256": "f3a63d98b0ac72fd405d1de63526ecc5ccdf912bf634ec0eba252dad69043a24",
+   "bytes": 33498
+  },
+  "review.json": {
+   "sha256": "691f66b71358e565270dda9a7b72a626d6fd0f7b0036f68686f953e0b8b47a7a",
+   "bytes": 4273
+  }
+ },
+ "status": {
+  "krcert": "ok",
+  "malwarebazaar": "skipped: no ABUSE_CH_KEY secret",
+  "urlhaus": "skipped: no ABUSE_CH_KEY secret",
+  "atlas": "ok (235 techniques)",
+  "decepticon": "ok"
+ }
+}
