@@ -6,7 +6,7 @@ The app only downloads these files. It never uploads anything from the phone.
 Writes into feeds/ (each source is independent; a failed source keeps yesterday's file):
   krcert-notice.xml        KrCERT/KNVD security notice RSS, copied as is
   malwarebazaar-recent.csv abuse.ch MalwareBazaar recent export (needs ABUSE_CH_KEY secret)
-  urlhaus-recent.csv       abuse.ch URLhaus recent export (needs ABUSE_CH_KEY secret)
+  urlhaus-recent.csv       abuse.ch URLhaus recent export, newest ~5 MB (needs ABUSE_CH_KEY secret)
   review.json              ATLAS techniques that appeared since the last run, and Decepticon skills that
                            tag mobile techniques but are not used by catalog.json yet
                            (a to-do list for people; the app does not read it)
@@ -21,6 +21,9 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.pat
 FEEDS = os.path.join(ROOT, "feeds")
 UA = "ai-vaccine-catalog-feeds/1.0 (+GitHub Actions)"
 MAX = 30 * 1024 * 1024
+# URLhaus's 30-day export is larger than MAX. Newest rows come first, so the newest ~5 MB is kept;
+# the phone downloads this file once a day.
+UH_KEEP = 5 * 1024 * 1024
 
 KRCERT = "https://knvd.krcert.or.kr/rss/security/notice"
 MB = "https://mb-api.abuse.ch/v2/files/exports/{key}/recent.csv"
@@ -36,6 +39,23 @@ def fetch(url, timeout=90):
     if len(data) > MAX:
         raise ValueError("too large")
     return data
+
+
+def fetch_head(url, keep, timeout=120):
+    """Streams a CSV and keeps the comment lines plus the first rows up to `keep` bytes."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    out, size = [], 0
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        for line in r:
+            if line.startswith(b"#"):
+                if size == 0:
+                    out.append(line)
+                continue
+            if size + len(line) > keep:
+                break
+            out.append(line)
+            size += len(line)
+    return b"".join(out)
 
 
 def write_if_valid(name, data, check):
@@ -152,7 +172,8 @@ def main():
                 ("malwarebazaar-recent.csv", MB, r"\b[0-9a-fA-F]{64}\b", "malwarebazaar"),
                 ("urlhaus-recent.csv", UH, r"https?://", "urlhaus")):
             try:
-                write_if_valid(name, fetch(url.format(key=key)), check_csv(pat, 10))
+                data = fetch_head(url.format(key=key), UH_KEEP) if label == "urlhaus" else fetch(url.format(key=key))
+                write_if_valid(name, data, check_csv(pat, 10))
                 status[label] = "ok"
             except Exception as e:
                 # never print the key
