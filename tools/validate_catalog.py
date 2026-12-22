@@ -50,6 +50,29 @@ def validate(o):
             return "weight는 1~3"
         if not (0 < len(p.get("reason", "")) <= 200):
             return "reason 비었거나 너무 김"
+    ai = s.get("official_ai_apps") or []
+    if len(ai) > 50:
+        return "official_ai_apps 너무 많음"
+    for i, a in enumerate(ai):
+        if not re.fullmatch(r"[A-Za-z0-9_.]{3,150}", a.get("package", "")):
+            return "official_ai_apps package 형식 오류"
+        if not (0 < len(a.get("name", "")) <= 40):
+            return "official_ai_apps name 비었거나 너무 김"
+        for c in a.get("certs") or []:
+            if not re.fullmatch(r"[0-9a-f]{64}", c.lower().replace(":", "")):
+                return "official_ai_apps cert는 SHA-256 16진수"
+    cases = o.get("cases") or []
+    if len(cases) > 50:
+        return "cases 너무 많음"
+    for i, c in enumerate(cases):
+        if not re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", c.get("date", "")):
+            return "cases[%d].date 형식 오류" % i
+        for k, mx in (("title", 80), ("story", 240), ("tip", 200), ("source", 40)):
+            if not (0 < len(c.get(k, "")) <= mx):
+                return "cases[%d].%s 글자 수 오류 (최대 %d)" % (i, k, mx)
+        u = c.get("url", "")
+        if len(u) > 400 or not re.fullmatch(r"https://[A-Za-z0-9.-]+(/\S*)?", u):
+            return "cases[%d].url은 https 주소여야 함" % i
     return None
 
 if __name__ == "__main__":

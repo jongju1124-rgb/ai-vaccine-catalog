@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2026.12.20-01",
+  "version": "2026.12.22-01",
   "intro": "디셉티콘(Decepticon, Apache-2.0) 스킬에 붙은 MITRE 기법 번호와 MITRE ATT&CK Mobile·ATLAS를 바탕으로, 폰 사용자에게 실제로 닿는 공격만 골라 이 앱의 점검 항목으로 바꾼 목록이에요. 디셉티콘의 공격 기능은 실행하지 않고, 기법 목록만 참고해요. [구현]은 0.1에 들어간 것, [계획]은 아직 없는 것이에요.",
   "rules": [
     {
@@ -185,6 +185,70 @@
     "url_shorteners": [],
     "abused_tlds": [],
     "brand_lookalikes": [],
-    "risky_permissions": []
-  }
+    "risky_permissions": [],
+    "official_ai_apps": [
+      {
+        "name": "ChatGPT",
+        "package": "com.openai.chatgpt"
+      },
+      {
+        "name": "Gemini",
+        "package": "com.google.android.apps.bard"
+      },
+      {
+        "name": "Claude",
+        "package": "com.anthropic.claude"
+      },
+      {
+        "name": "Microsoft Copilot",
+        "package": "com.microsoft.copilot"
+      },
+      {
+        "name": "Perplexity",
+        "package": "ai.perplexity.app.android"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "date": "2026-11-20",
+      "title": "악성 문자 약 5억 건이 수신 전에 차단됐어요",
+      "story": "KISA는 삼성전자와 함께 운영하는 악성 메시지 차단으로 약 5억 건을 사람에게 닿기 전에 막았다고 밝혔어요. 그만큼 악성 문자가 많이 보내지고 있다는 뜻이에요.",
+      "tip": "모르는 번호가 보낸 링크는 누르기 전에 이 앱의 링크·문자 검사에 붙여 넣어 확인해 보세요.",
+      "source": "바이라인네트워크",
+      "url": "https://byline.network/2026/11/20-678/"
+    },
+    {
+      "date": "2026-10-12",
+      "title": "피싱 메일이 AI 요약 기능을 노려요",
+      "story": "사람 눈에 안 보이는 글자나 숨긴 글로 AI 요약기에 명령을 넣는 피싱 메일이 보고됐어요. 요약에 '거래처 계좌 변경' 같은 가짜 할 일을 끼워 넣는 식이에요.",
+      "tip": "돈이나 계좌가 걸린 요청은 AI 요약만 믿지 말고 원래 메일을 열어 보고, 상대에게 따로 전화로 확인하세요.",
+      "source": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/news/2026/10/phishing-emails-are-baiting-your-ai-assistant"
+    },
+    {
+      "date": "2026-06-04",
+      "title": "문자 알림 하나로 AI 비서가 조종됐어요",
+      "story": "보안 연구팀 SafeBreach가 문자·메신저 알림에 숨긴 명령으로 안드로이드의 Gemini를 움직일 수 있다고 공개했어요. 사용자가 아무것도 누르지 않아도 됐어요.",
+      "tip": "AI 비서가 메시지를 읽고 무언가 보내거나 실행하려 하면, 허용하기 전에 원래 메시지를 직접 확인하세요.",
+      "source": "eWEEK",
+      "url": "https://www.eweek.com/news/google-gemini-android-notification-prompt-injection-neuron/"
+    },
+    {
+      "date": "2025-11",
+      "title": "가짜 ChatGPT 앱이 인증번호를 빼 갔어요",
+      "story": "ChatGPT·DALL-E 등을 흉내 낸 앱이 앱 마켓에 많다는 분석이 나왔어요. 일부는 연락처를 긁어 가고 인증번호 문자까지 가로채는 스파이웨어였어요.",
+      "tip": "AI 앱은 개발사 이름을 확인하고 공식 앱만 받으세요. 이 앱의 'AI 앱 진품 확인'으로도 볼 수 있어요.",
+      "source": "Malwarebytes",
+      "url": "https://www.malwarebytes.com/blog/news/2025/11/attack-of-the-clones-fake-chatgpt-apps-are-everywhere"
+    },
+    {
+      "date": "2025-03-13",
+      "title": "링크 한 번에 폰이 원격 조종됐어요",
+      "story": "부산에서 사기범이 보낸 링크를 누른 뒤 휴대폰이 원격 조종된 일이 있었어요. 경찰이 악성 앱 3개를 지워 약 5억 원 피해를 막았다고 보도됐어요.",
+      "tip": "문자로 받은 링크로 앱을 설치하지 마세요. 이미 눌렀다면 112나 거래 금융회사에 바로 알리세요.",
+      "source": "데일리안",
+      "url": "https://www.dailian.co.kr/news/view/1474579/"
+    }
+  ]
 }
