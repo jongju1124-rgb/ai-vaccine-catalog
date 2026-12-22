@@ -5,8 +5,173 @@
     <link>https://knvd.krcert.or.kr</link>
     <description>이곳은 보안취약점 정보포털 사이트 입니다</description>
     <language>KO</language>
-    <pubDate>Tue, 15 Dec 2026 06:53:52 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 06:52:49 GMT</pubDate>
     <generator>knvd.krcert.or.kr</generator>
+    <item>
+      <title>VMware 제품 보안 업데이트 권고</title>
+      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a513698358ed962f5e521</link>
+      <description>□ 개요&lt;br&gt;
+o Broadcom社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \[1\]&lt;br&gt;
+o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고&lt;br&gt;
+
+□ 설명&lt;br&gt;
+o VMware ESX, VMware Workstation, VMware Fusion, VMware Cloud Foundation, VMware Telco Cloud Platform에서 발생하는 Improper Restriction of Operations within the Bounds of a Memory Buffer 취약점(CVE-2026-149556) \[1\]\[2\]&lt;br&gt;
+o VMware Workstation, VMware Fusion에서 발생하는 Heap-based Buffer Overflow 취약점(CVE-2026-149557) \[1\]\[3\]&lt;br&gt;
+o VMware Workstation, VMware Fusion에서 발생하는 Out-of-bounds Write 취약점(CVE-2026-149558) \[1\]\[4\]&lt;br&gt;
+o VMware Workstation에서 발생하는 Link Following 취약점(CVE-2026-149559) \[1\]\[5\]&lt;br&gt;
+o VMware Workstation에서 발생하는 Improper Privilege Management 취약점(CVE-2026-149560) \[1\]\[6\]&lt;br&gt;
+o VMware Workstation에서 발생하는 Untrusted Search Path 취약점(CVE-2026-149561) \[1\]\[7\]&lt;br&gt;
+o VMware Workstation에서 발생하는 Path Traversal 취약점(CVE-2026-149562) \[1\]\[8\]&lt;br&gt;
+o VMware vCenter, VMware Cloud Foundation, VMware Telco Cloud Platform, VMware Telco Cloud Infrastructure에서 발생하는 OS Command Injection 취약점(CVE-2026-149565) \[1\]\[9\]&lt;br&gt;
+o VMware vCenter, VMware Cloud Foundation, VMware Telco Cloud Platform, VMware Telco Cloud Infrastructure에서 발생하는 OS Command Injection 취약점(CVE-2026-149566) \[1\]\[10\]&lt;br&gt;
+o VMware vCenter, VMware Cloud Foundation, VMware Telco Cloud Platform, VMware Telco Cloud Infrastructure에서 발생하는 SSRF 취약점(CVE-2026-149567) \[1\]\[11\]&lt;br&gt;
+o VMware Workstation, VMware Fusion, VMware Remote Console에서 발생하는 Out-of-bounds Write 취약점(CVE-2026-149568) \[1\]\[12\]&lt;br&gt;
+
+□ 영향을 받는 제품 및 해결 방안
+
+| 취약점 | 제품명 | 영향받는 버전 | 해결 버전 |
+|:---:|:---:|:---:|:---:|
+| CVE-2026-149556 | VMware ESX | 9.1.x.x 이상 ESXi-9.1.2.0-25946735 미만 | ESXi-9.1.2.0-25946735 이상 |
+| CVE-2026-149556 | VMware ESX | 9.0.x.x 이상 ESXi-9.0.2.0200-25953133 미만 | ESXi-9.0.2.0200-25953133 이상 |
+| CVE-2026-149556 | VMware ESX | 8.0 이상 ESXi80U3m-25926933 미만 | ESXi80U3m-25926933 이상 |
+| CVE-2026-149556 | VMware Workstation | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149556 | VMware Fusion | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149556 | VMware Cloud Foundation (ESX) | 5.x 이상 5.2.5 미만 | 5.2.5 이상 |
+| CVE-2026-149556 | VMware Telco Cloud Platform (ESX) | 5.0.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149556 | VMware Telco Cloud Platform (ESX) | 5.1.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149557 | VMware Workstation | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149557 | VMware Fusion | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149558 | VMware Workstation | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149558 | VMware Fusion | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149559 | VMware Workstation (Windows) | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149560 | VMware Workstation (Windows) | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149561 | VMware Workstation (Windows) | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149562 | VMware Workstation | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149565 | VMware vCenter | 9.1.x.x 이상 9.1.2.0100 미만 | 9.1.2.0100 이상 |
+| CVE-2026-149565 | VMware vCenter | 9.0.x.x 이상 9.0.2.0400 미만 | 9.0.2.0400 이상 |
+| CVE-2026-149565 | VMware vCenter | 8.0 이상 8.0 U3n 미만 | 8.0 U3n 이상 |
+| CVE-2026-149565 | VMware Cloud Foundation (vCenter) | 5.x | 8.0 U3n 비동기 패치 적용 (KB344935) |
+| CVE-2026-149565 | VMware Telco Cloud Platform (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149565 | VMware Telco Cloud Platform (vCenter) | 4.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149565 | VMware Telco Cloud Platform (vCenter) | 5.0.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149565 | VMware Telco Cloud Platform (vCenter) | 5.1.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149565 | VMware Telco Cloud Platform (vCenter) | 5.2 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149565 | VMware Telco Cloud Infrastructure (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware vCenter | 9.1.x.x 이상 9.1.2.0100 미만 | 9.1.2.0100 이상 |
+| CVE-2026-149566 | VMware vCenter | 9.0.x.x 이상 9.0.2.0400 미만 | 9.0.2.0400 이상 |
+| CVE-2026-149566 | VMware vCenter | 8.0 이상 8.0 U3n 미만 | 8.0 U3n 이상 |
+| CVE-2026-149566 | VMware Cloud Foundation (vCenter) | 5.x | 8.0 U3n 비동기 패치 적용 (KB344935) |
+| CVE-2026-149566 | VMware Telco Cloud Platform (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware Telco Cloud Platform (vCenter) | 4.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware Telco Cloud Platform (vCenter) | 5.0.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware Telco Cloud Platform (vCenter) | 5.1.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware Telco Cloud Platform (vCenter) | 5.2 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149566 | VMware Telco Cloud Infrastructure (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware vCenter | 9.1.x.x 이상 9.1.2.0100 미만 | 9.1.2.0100 이상 |
+| CVE-2026-149567 | VMware vCenter | 9.0.x.x 이상 9.0.2.0400 미만 | 9.0.2.0400 이상 |
+| CVE-2026-149567 | VMware vCenter | 8.0 이상 8.0 U3n 미만 | 8.0 U3n 이상 |
+| CVE-2026-149567 | VMware Cloud Foundation (vCenter) | 5.x | 8.0 U3n 비동기 패치 적용 (KB344935) |
+| CVE-2026-149567 | VMware Telco Cloud Platform (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware Telco Cloud Platform (vCenter) | 4.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware Telco Cloud Platform (vCenter) | 5.0.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware Telco Cloud Platform (vCenter) | 5.1.x | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware Telco Cloud Platform (vCenter) | 5.2 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149567 | VMware Telco Cloud Infrastructure (vCenter) | 3.0 | 벤더 권고문 참고 (KB467817) |
+| CVE-2026-149568 | VMware Workstation | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149568 | VMware Fusion | 26H1 이상 26H2 미만 | 26H2 이상 |
+| CVE-2026-149568 | VMware Remote Console | 13.x 이상 13.1.2 미만 | 13.1.2 이상 |
+
+※ 하단의 참고 사이트를 확인하여 업데이트 수행 \[1\]&lt;br&gt;
+
+□ 참고사이트&lt;br&gt;
+\[1\] https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937&lt;br&gt;
+\[2\] https://nvd.nist.gov/vuln/detail/CVE-2026-149556&lt;br&gt;
+\[3\] https://nvd.nist.gov/vuln/detail/CVE-2026-149557&lt;br&gt;
+\[4\] https://nvd.nist.gov/vuln/detail/CVE-2026-149558&lt;br&gt;
+\[5\] https://nvd.nist.gov/vuln/detail/CVE-2026-149559&lt;br&gt;
+\[6\] https://nvd.nist.gov/vuln/detail/CVE-2026-149560&lt;br&gt;
+\[7\] https://nvd.nist.gov/vuln/detail/CVE-2026-149561&lt;br&gt;
+\[8\] https://nvd.nist.gov/vuln/detail/CVE-2026-149562&lt;br&gt;
+\[9\] https://nvd.nist.gov/vuln/detail/CVE-2026-149565&lt;br&gt;
+\[10\] https://nvd.nist.gov/vuln/detail/CVE-2026-149566&lt;br&gt;
+\[11\] https://nvd.nist.gov/vuln/detail/CVE-2026-149567&lt;br&gt;
+\[12\] https://nvd.nist.gov/vuln/detail/CVE-2026-149568&lt;br&gt;
+
+□ 문의사항&lt;br&gt;
+o 한국인터넷진흥원 사이버민원센터 : 국번없이 118&lt;br&gt;
+
+□ 작성 : 디지털위협대응본부 취약점관리센터</description>
+      <category>보안공지</category>
+      <pubDate>Tue, 22 Dec 2026 10:30:14 GMT</pubDate>
+      <author>knvd.krcert.or.kr</author>
+    </item>
+    <item>
+      <title>Keycloak 제품 보안 업데이트 권고</title>
+      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a50b898358ed962f5e51b</link>
+      <description>□ 개요&lt;br&gt;
+o Red Hat社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \[1\]\~\[5\]&lt;br&gt;
+o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고&lt;br&gt;
+
+□ 설명&lt;br&gt;
+o Keycloak에서 발생하는 Improper Enforcement of Behavioral Workflow 취약점(CVE-2026-127227) \[1\]\[2\]\[3\]\[6\]&lt;br&gt;
+o Keycloak에서 발생하는 Improper Authentication 취약점(CVE-2026-114461) \[1\]\[4\]\[5\]\[7\]&lt;br&gt;
+
+□ 영향을 받는 제품 및 해결 방안
+
+| 취약점 | 제품명 | 영향받는 버전 | 해결 버전 |
+|:---:|:---:|:---:|:---:|
+| CVE-2026-127227 | Keycloak | 26.8.3 미만 | 26.8.3 이상 |
+| CVE-2026-127227 | Red Hat build of Keycloak | 26.4 이상 26.4.19 미만 | 26.4.19 이상 |
+| CVE-2026-127227 | Red Hat build of Keycloak | 26.6 이상 26.6.10 미만 | 26.6.10 이상 |
+| CVE-2026-127227 | Red Hat Single Sign-On | 7.6 이상 7.6.15 미만 | 7.6.15 이상 |
+| CVE-2026-114461 | Keycloak | 26.8.3 미만 | 26.8.3 이상 |
+| CVE-2026-114461 | Red Hat build of Keycloak | 26.4 이상 26.4.19 미만 | 26.4.19 이상 |
+| CVE-2026-114461 | Red Hat build of Keycloak | 26.6 이상 26.6.10 미만 | 26.6.10 이상 |
+| CVE-2026-114461 | Red Hat Single Sign-On | 7.6 이상 7.6.15 미만 | 7.6.15 이상 |
+
+※ 하단의 참고 사이트를 확인하여 업데이트 수행 \[1\]\~\[5\]&lt;br&gt;
+
+□ 참고사이트&lt;br&gt;
+\[1\] https://www.keycloak.org/2026/12/keycloak-2683-released&lt;br&gt;
+\[2\] https://access.redhat.com/errata/RHSA-2026:115616&lt;br&gt;
+\[3\] https://access.redhat.com/errata/RHSA-2026:115617&lt;br&gt;
+\[4\] https://access.redhat.com/errata/RHSA-2026:115628&lt;br&gt;
+\[5\] https://access.redhat.com/errata/RHSA-2026:115640&lt;br&gt;
+\[6\] https://nvd.nist.gov/vuln/detail/CVE-2026-127227&lt;br&gt;
+\[7\] https://nvd.nist.gov/vuln/detail/CVE-2026-114461&lt;br&gt;
+
+□ 문의사항&lt;br&gt;
+o 한국인터넷진흥원 사이버민원센터 : 국번없이 118&lt;br&gt;
+
+□ 작성 : 디지털위협대응본부 취약점관리센터</description>
+      <category>보안공지</category>
+      <pubDate>Tue, 22 Dec 2026 10:28:08 GMT</pubDate>
+      <author>knvd.krcert.or.kr</author>
+    </item>
+    <item>
+      <title>美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-22)</title>
+      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b293ef09a70e7994b7f2213</link>
+      <description>□ 개요  
+o 美 CISA에서 현재 자주 악용되고 있는 취약점 목록 발표 [1]  
+o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고
+
+□ 영향을 받는 제품
+
+| CVE | 제조사 | 취약점 | 내용 | 조치사항 |
+| :---: | :---: | :---: | --- | --- |
+| CVE-2026-145459 | Apple | Apple iOS and iPadOS SQL Injection Vulnerability | Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+| CVE-2026-138442 | ServiceNow | ServiceNow AI Platform Unsafe Reflection Vulnerability | ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+
+※ 하단의 참고 사이트를 확인하여 업데이트 수행 [1]
+
+□ 참고사이트  
+[1] https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+□ 작성: 디지털위협대응본부 취약점관리센터</description>
+      <category>보안공지</category>
+      <pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate>
+      <author>knvd.krcert.or.kr</author>
+    </item>
     <item>
       <title>F5 제품 보안 업데이트 권고</title>
       <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b288a6a98358ed962f5bbc1</link>
@@ -263,158 +428,6 @@ o 지란지교시큐리티 이메일 : ysg75@jiran.com&lt;br&gt;
 ```</description>
       <category>보안공지</category>
       <pubDate>Fri, 18 Dec 2026 05:04:18 GMT</pubDate>
-      <author>knvd.krcert.or.kr</author>
-    </item>
-    <item>
-      <title>Trellix 제품 보안 업데이트 권고</title>
-      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24847198358ed962f453ed</link>
-      <description>□ 개요&lt;br&gt;
-o Trellix社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \[1\]&lt;br&gt;
-o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고&lt;br&gt;
-
-□ 설명&lt;br&gt;
-o Trellix HX Console에서 발생하는 SSRF 취약점(CVE-2026-13403) \[1\]\[2\]&lt;br&gt;
-o Trellix HX Console에서 발생하는 Authentication Bypass by Spoofing 취약점(CVE-2026-107101) \[1\]\[3\]&lt;br&gt;
-o Trellix HX Console에서 발생하는 Authentication Bypass Using an Alternate Path or Channel 취약점(CVE-2026-107105) \[1\]\[4\]&lt;br&gt;
-
-□ 영향을 받는 제품 및 해결 방안
-
-| 취약점 | 제품명 | 영향받는 버전 | 해결 버전 |
-|:---:|:---:|:---:|:---:|
-| CVE-2026-13403 | HX Primary | 10.0.5 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-13403 | HX Primary | 10.0.4 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-13403 | HX Primary | 10.0.2 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-13403 | HX Primary | 10.0.1 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-13403 | HX Primary | 5.3.3 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-13403 | HX Primary | 5.3.2 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-13403 | HX Primary | 5.3.1 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-13403 | HX Primary | 5.3.0 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-13403 | HX-DMZ | 10.0.5 | 보안 콘텐츠 999.110/999.210 이상 |
-| CVE-2026-13403 | HX-DMZ | 10.0.4 | 보안 콘텐츠 999.110/999.210 이상 |
-| CVE-2026-107101 | HX Primary | 10.0.5 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107101 | HX Primary | 10.0.4 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107101 | HX Primary | 10.0.2 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107101 | HX Primary | 10.0.1 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107101 | HX Primary | 5.3.3 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107101 | HX Primary | 5.3.2 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107101 | HX Primary | 5.3.1 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107101 | HX Primary | 5.3.0 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107101 | HX-DMZ | 10.0.5 | 보안 콘텐츠 999.110/999.210 이상 |
-| CVE-2026-107101 | HX-DMZ | 10.0.4 | 보안 콘텐츠 999.110/999.210 이상 |
-| CVE-2026-107105 | HX Primary | 10.0.5 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107105 | HX Primary | 10.0.4 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107105 | HX Primary | 10.0.2 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107105 | HX Primary | 10.0.1 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107105 | HX Primary | 5.3.3 | 보안 콘텐츠 999.108/999.208 이상 |
-| CVE-2026-107105 | HX Primary | 5.3.2 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107105 | HX Primary | 5.3.1 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107105 | HX Primary | 5.3.0 | 보안 콘텐츠 999.109/999.209 이상 |
-| CVE-2026-107105 | HX-DMZ | 10.0.5 | 보안 콘텐츠 999.110/999.210 이상 |
-| CVE-2026-107105 | HX-DMZ | 10.0.4 | 보안 콘텐츠 999.110/999.210 이상 |
-
-※ 하단의 참고 사이트를 확인하여 업데이트 수행 \[1\]&lt;br&gt;
-
-□ 참고사이트&lt;br&gt;
-\[1\] https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/&lt;br&gt;
-\[2\] https://nvd.nist.gov/vuln/detail/CVE-2026-13403&lt;br&gt;
-\[3\] https://nvd.nist.gov/vuln/detail/CVE-2026-107101&lt;br&gt;
-\[4\] https://nvd.nist.gov/vuln/detail/CVE-2026-107105&lt;br&gt;
-
-□ 문의사항&lt;br&gt;
-o 한국인터넷진흥원 사이버민원센터 : 국번없이 118&lt;br&gt;
-
-□ 작성 : 디지털위협대응본부 취약점관리센터</description>
-      <category>보안공지</category>
-      <pubDate>Fri, 18 Dec 2026 00:55:13 GMT</pubDate>
-      <author>knvd.krcert.or.kr</author>
-    </item>
-    <item>
-      <title>美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-18)</title>
-      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23f8f0b3e193d382b838a3</link>
-      <description>□ 개요  
-o 美 CISA에서 현재 자주 악용되고 있는 취약점 목록 발표 [1]  
-o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고
-
-□ 영향을 받는 제품
-
-| CVE | 제조사 | 취약점 | 내용 | 조치사항 |
-| :---: | :---: | :---: | --- | --- |
-| CVE-2026-155112 | Mitel | Mitel MiCollab OS Command Injection Vulnerability | Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-155111 | Mitel | Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability | Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-155117 | Mitel | Mitel MiCollab Untrusted Search Path Vulnerability | Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-146857 | Mitel | Mitel MiCollab SQL Injection Vulnerability | Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-146859 | Mitel | Mitel MiCollab OS Command Injection Vulnerability | Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-146868 | Mitel | Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability | Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-146879 | Mitel | Mitel MiCollab Use of Hard-coded Credentials Vulnerability | Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-146888 | Mitel | Mitel MiCollab OS Command Injection Vulnerability | Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-152079 | Acronis | Acronis Backup OS Command Injection Vulnerability | Acronis Backup plugin for cPanel &amp; WHM contains an OS command injection vulnerability that allows for local privilege escalation. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-| CVE-2026-152070 | Acronis | Acronis Backup Improper Authorization Vulnerability | Acronis Backup plugin for cPanel &amp; WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
-
-※ 하단의 참고 사이트를 확인하여 업데이트 수행 [1]
-
-□ 참고사이트  
-[1] https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-□ 작성: 디지털위협대응본부 취약점관리센터</description>
-      <category>보안공지</category>
-      <pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate>
-      <author>knvd.krcert.or.kr</author>
-    </item>
-    <item>
-      <title>Cisco 제품 보안 업데이트 권고</title>
-      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b23910498358ed962f29e33</link>
-      <description>□ 개요&lt;br&gt;
-o Cisco社는 자사 제품에서 발생하는 취약점을 해결한 보안 업데이트 발표 \[1\]\~\[3\]&lt;br&gt;
-o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고&lt;br&gt;
-
-□ 설명&lt;br&gt;
-o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Heap-based Buffer Overflow 취약점(CVE-2026-131524) \[1\]\[2\]\[4\]&lt;br&gt;
-o Cisco Secure Firewall Adaptive Security Appliance(ASA), Secure Firewall Threat Defense(FTD)에서 발생하는 Improper Restriction of Security Token Assignment 취약점(CVE-2026-131525) \[3\]\[5\]&lt;br&gt;
-
-□ 영향을 받는 제품 및 해결 방안
-
-| 취약점 | 제품명 | 영향받는 버전 | 해결 버전 |
-|:---:|:---:|:---:|:---:|
-| CVE-2026-131524 | Secure Firewall ASA | 9.16 이하 (9.16.4.103 미만) | 9.16.4.103 |
-| CVE-2026-131524 | Secure Firewall ASA | 9.18 (9.18.4.94 미만, 9.18.4.135) | 9.18.4.94 |
-| CVE-2026-131524 | Secure Firewall ASA | 9.20 (9.20.4.49 미만, 9.20.4.235) | 9.20.4.49 |
-| CVE-2026-131524 | Secure Firewall ASA | 9.22 (9.22.3.26 미만, 9.22.3.191) | 9.22.3.26 |
-| CVE-2026-131524 | Secure Firewall ASA | 9.23 (9.23.1.47 미만, 9.23.1.195, 9.23.1.211) | 9.23.1.47 |
-| CVE-2026-131524 | Secure Firewall ASA | 9.24 (9.24.1.26 미만, 9.24.1.155, 9.24.1.221) | 9.24.1.26 |
-| CVE-2026-131524 | Secure Firewall FTD | 7.0 이하 (7.0.10 미만) | 7.0.10 |
-| CVE-2026-131524 | Secure Firewall FTD | 7.2 (7.2.12 미만) | 7.2.12 |
-| CVE-2026-131524 | Secure Firewall FTD | 7.4 (7.4.8 미만) | 7.4.8 |
-| CVE-2026-131524 | Secure Firewall FTD | 7.6 (7.6.6 미만) | 7.6.6 |
-| CVE-2026-131524 | Secure Firewall FTD | 7.7 (7.7.13 미만) | 7.7.13 |
-| CVE-2026-131524 | Secure Firewall FTD | 10.0 (10.0.2 미만) | 10.0.2 |
-| CVE-2026-131525 | Secure Firewall ASA | 9.18 이하 | 해결 버전으로 마이그레이션 |
-| CVE-2026-131525 | Secure Firewall ASA | 9.20 (9.20.4.54 미만) | 9.20.4.54 |
-| CVE-2026-131525 | Secure Firewall ASA | 9.22 (9.22.3.50 미만) | 9.22.3.50 |
-| CVE-2026-131525 | Secure Firewall ASA | 9.23 | 해결 버전으로 마이그레이션 |
-| CVE-2026-131525 | Secure Firewall ASA | 9.24 (9.24.10.3 미만) | 9.24.10.3 |
-| CVE-2026-131525 | Secure Firewall FTD | 7.2 이하 | 해결 버전으로 마이그레이션 |
-| CVE-2026-131525 | Secure Firewall FTD | 7.4 | 7.4.12-HZ-3 Hot Fix, 7.4.13 |
-| CVE-2026-131525 | Secure Firewall FTD | 7.6 | 7.6.10-ES-1 Hot Fix, 7.6.11 |
-| CVE-2026-131525 | Secure Firewall FTD | 7.7 | 해결 버전으로 마이그레이션 |
-| CVE-2026-131525 | Secure Firewall FTD | 10.0 | 해결 버전으로 마이그레이션 |
-| CVE-2026-131525 | Secure Firewall FTD (200 Series) | 10.1 | 10.1.1-F-2 Hot Fix |
-| CVE-2026-131525 | Secure Firewall FTD (200 Series 외) | 10.1 | 10.1.1-E-1 Hot Fix |
-
-※ 하단의 참고 사이트를 확인하여 업데이트 수행 \[1\]\~\[3\]&lt;br&gt;
-
-□ 참고사이트&lt;br&gt;
-\[1\] https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV&lt;br&gt;
-\[2\] https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-asaftdfmc-uvpPROhN&lt;br&gt;
-\[3\] https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x&lt;br&gt;
-\[4\] https://nvd.nist.gov/vuln/detail/CVE-2026-131524&lt;br&gt;
-\[5\] https://nvd.nist.gov/vuln/detail/CVE-2026-131525&lt;br&gt;
-
-□ 문의사항&lt;br&gt;
-o 한국인터넷진흥원 사이버민원센터 : 국번없이 118&lt;br&gt;
-
-□ 작성 : 디지털위협대응본부 취약점관리센터</description>
-      <category>보안공지</category>
-      <pubDate>Thu, 17 Dec 2026 07:36:36 GMT</pubDate>
       <author>knvd.krcert.or.kr</author>
     </item>
   </channel>
