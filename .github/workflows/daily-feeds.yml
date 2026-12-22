@@ -1,0 +1,54 @@
+name: daily-feeds
+
+# Every day at 03:10 KST (18:10 UTC) and on demand from the Actions tab.
+on:
+  schedule:
+    - cron: "10 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Read-only: only SKILL.md front matter of Decepticon is read. Nothing in it is run.
+      - name: Index Decepticon skills
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/PurpleAILAB/Decepticon.git /tmp/decepticon
+          curl -fsSL -o /tmp/mobile-attack.json https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack.json
+          python3 -I tools/decepticon_index.py /tmp/decepticon/packages/decepticon/decepticon/skills /tmp/mobile-attack.json /tmp/decepticon_index.json
+
+      - name: Build feeds
+        env:
+          ABUSE_CH_KEY: ${{ secrets.ABUSE_CH_KEY }}
+          DECEPTICON_INDEX: /tmp/decepticon_index.json
+        run: python3 -I tools/build_feeds.py .
+
+      - name: Validate catalog
+        run: python3 -I tools/validate_catalog.py catalog.json
+
+      - name: Commit when something changed
+        run: |
+          git add feeds
+          # manifest.json always gets a new time; commit only when a data file changed
+          if git diff --cached --quiet -- feeds ':!feeds/manifest.json'; then
+            echo "no data change"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feeds: $(date -u +%Y-%m-%d)"
+          git push
