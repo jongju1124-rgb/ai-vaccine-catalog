@@ -5,8 +5,34 @@
     <link>https://knvd.krcert.or.kr</link>
     <description>이곳은 보안취약점 정보포털 사이트 입니다</description>
     <language>KO</language>
-    <pubDate>Tue, 15 Dec 2026 06:52:49 GMT</pubDate>
+    <pubDate>Tue, 15 Dec 2026 06:52:56 GMT</pubDate>
     <generator>knvd.krcert.or.kr</generator>
+    <item>
+      <title>美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-23)</title>
+      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a9070813558bd59d080b0</link>
+      <description>□ 개요  
+o 美 CISA에서 현재 자주 악용되고 있는 취약점 목록 발표 [1]  
+o 영향을 받는 버전을 사용 중인 사용자는 해결 방안에 따라 최신 버전으로 업데이트 권고
+
+□ 영향을 받는 제품
+
+| CVE | 제조사 | 취약점 | 내용 | 조치사항 |
+| :---: | :---: | :---: | --- | --- |
+| CVE-2026-144980 | Six Apart | Six Apart Movable Type Observable Discrepancy Vulnerability | Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+| CVE-2026-125615 | Six Apart | Six Apart Movable Type OS Command Injection Vulnerability | Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+| CVE-2026-156441 | Quantum | Quantum CatDV Server Missing Authentication for Critical Function Vulnerability | Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+| CVE-2026-156442 | Quantum | Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability | Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network. | Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. |
+
+※ 하단의 참고 사이트를 확인하여 업데이트 수행 [1]
+
+□ 참고사이트  
+[1] https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+□ 작성: 디지털위협대응본부 취약점관리센터</description>
+      <category>보안공지</category>
+      <pubDate>Tue, 22 Dec 2026 15:00:00 GMT</pubDate>
+      <author>knvd.krcert.or.kr</author>
+    </item>
     <item>
       <title>VMware 제품 보안 업데이트 권고</title>
       <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a513698358ed962f5e521</link>
@@ -396,38 +422,6 @@ o 한국인터넷진흥원 사이버민원센터 : 국번없이 118&lt;br&gt;
 □ 작성 : 디지털위협대응본부 취약점관리센터</description>
       <category>보안공지</category>
       <pubDate>Fri, 18 Dec 2026 06:32:07 GMT</pubDate>
-      <author>knvd.krcert.or.kr</author>
-    </item>
-    <item>
-      <title>지란지교시큐리티 제품 보안 업데이트 권고</title>
-      <link>https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24bed298358ed962f50256</link>
-      <description>□ 개요&lt;br&gt;
-o 지란지교시큐리티社는 자사 제품에서 발생하는 취약점을 해결한 보안 패치 지원&lt;br&gt;
-o 영향을 받는 버전을 사용 중인 사용자는 지란지교시큐리티 기술지원을 통해 최신 보안 패치 적용&lt;br&gt;
-
-□ 설명&lt;br&gt;
-o MobileKeeper 솔루션에서 발생하는 입력값 검증 미흡 취약점&lt;br&gt;
-
-□ 영향을 받는 제품 및 해결 방안
-
-| 제조사 | 제품명 | 영향받는 버전 | 해결 방안 |
-|:---:|:---:|:---:|:---:|
-| 지란지교시큐리티 | MobileKeeper | 4.0 | MobileKeeper 4.0 Secure Patch 1.0 |
-| 지란지교시큐리티 | MobileKeeper | 4.1 | MobileKeeper 4.1 Secure Patch 1.0 |
-| 지란지교시큐리티 | MobileKeeper | 5.0.2 이하 | MobileKeeper 5.0 Secure Patch 1.0 |
-
-※ 보안 패치를 제조사 담당 엔지니어를 통해 고객사별로 순차 적용 중이므로, 제조사에 문의하여 패치 적용 권고&lt;br&gt;※ 패치 적용 전까지 서비스 일시 중단 권고&lt;br&gt;
-
-□ 문의사항&lt;br&gt;
-o 지란지교시큐리티 기술지원 : ﻿031-625-8333&lt;br&gt;
-o 지란지교시큐리티 이메일 : ysg75@jiran.com&lt;br&gt;
-
-□ 작성 : 디지털위협대응본부 취약점관리센터
-
-```
-```</description>
-      <category>보안공지</category>
-      <pubDate>Fri, 18 Dec 2026 05:04:18 GMT</pubDate>
       <author>knvd.krcert.or.kr</author>
     </item>
   </channel>

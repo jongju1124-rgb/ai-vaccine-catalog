@@ -97,12 +97,13 @@
   "AML.T0051",
   "AML.T0051.000",
   "AML.T0051.001",
-  "AML.T0051.002",
   "AML.T0052",
   "AML.T0052.000",
   "AML.T0052.001",
   "AML.T0053",
   "AML.T0054",
+  "AML.T0054.000",
+  "AML.T0054.001",
   "AML.T0055",
   "AML.T0059",
   "AML.T0060",
@@ -234,10 +235,45 @@
   "AML.T0150",
   "AML.T0151",
   "AML.T0152",
-  "AML.T0153"
+  "AML.T0153",
+  "AML.T0154",
+  "AML.T0155",
+  "AML.T0156",
+  "AML.T0157"
  ],
- "atlas_new": [],
- "atlas_not_in_catalog_count": 228,
+ "atlas_new": [
+  {
+   "id": "AML.T0054.000",
+   "name": "Prompting",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "AML.T0054.001",
+   "name": "Model Modification",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "AML.T0154",
+   "name": "Tamper with AI Agent Monitoring",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "AML.T0155",
+   "name": "Exploitation for Defense Impairment",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "AML.T0156",
+   "name": "AI-Driven UI Automation",
+   "seen": "2026-12-23"
+  },
+  {
+   "id": "AML.T0157",
+   "name": "AI Agent Activation",
+   "seen": "2026-12-23"
+  }
+ ],
+ "atlas_not_in_catalog_count": 233,
  "decepticon_mobile_not_in_catalog": [
   {
    "skill": "standard/mobile/ios/dynamic",
