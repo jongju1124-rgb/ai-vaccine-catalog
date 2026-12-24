@@ -276,19 +276,19 @@
  "atlas_not_in_catalog_count": 233,
  "decepticon_mobile_not_in_catalog": [
   {
+   "skill": "standard/mobile/flutter",
+   "mobile": [
+    "T1406",
+    "T1521.003",
+    "T1635"
+   ]
+  },
+  {
    "skill": "standard/mobile/ios/dynamic",
    "mobile": [
     "T1517",
     "T1521.003",
     "T1633",
-    "T1635"
-   ]
-  },
-  {
-   "skill": "standard/mobile/flutter",
-   "mobile": [
-    "T1406",
-    "T1521.003",
     "T1635"
    ]
   }
