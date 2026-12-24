@@ -4,7 +4,7 @@
 The app only downloads these files. It never uploads anything from the phone.
 
 Writes into feeds/ (each source is independent; a failed source keeps yesterday's file):
-  krcert-notice.xml        KrCERT/KNVD security notice RSS, copied as is
+  krcert-notice.xml        KrCERT/KNVD security notice RSS, titles, dates and links only
   malwarebazaar-recent.csv abuse.ch MalwareBazaar recent export (needs ABUSE_CH_KEY secret)
   urlhaus-recent.csv       abuse.ch URLhaus recent export, newest ~5 MB (needs ABUSE_CH_KEY secret)
   news.json                security news headlines for the app's 소식 tab: title, date, link and source
@@ -69,6 +69,32 @@ def write_if_valid(name, data, check):
     with open(tmp, "wb") as f:
         f.write(data)
     os.replace(tmp, path)
+
+
+def titles_only_rss(data):
+    """Keep only each item's title, link and date; drop descriptions and any other text.
+    The KISA RSS's reuse terms are not confirmed, so the public repo carries no notice body."""
+    root = ET.fromstring(data)
+    out = ET.Element("rss", version="2.0")
+    ch = ET.SubElement(out, "channel")
+    ET.SubElement(ch, "title").text = "KISA KrCERT security notices (titles and links only)"
+    ET.SubElement(ch, "link").text = "https://knvd.krcert.or.kr"
+    n = 0
+    for it in root.findall(".//item"):
+        title = clean_title((it.findtext("title") or "").strip())
+        link = (it.findtext("link") or "").strip()
+        date = (it.findtext("pubDate") or "").strip()
+        if not title or not link.startswith("https://knvd.krcert.or.kr/"):
+            continue
+        item = ET.SubElement(ch, "item")
+        ET.SubElement(item, "title").text = title
+        ET.SubElement(item, "link").text = link
+        if date:
+            ET.SubElement(item, "pubDate").text = date
+        n += 1
+    if not n:
+        raise ValueError("no usable items")
+    return b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(out, encoding="utf-8")
 
 
 def check_rss(data):
@@ -257,7 +283,7 @@ def main():
     os.makedirs(FEEDS, exist_ok=True)
     status = {}
     try:
-        write_if_valid("krcert-notice.xml", fetch(KRCERT), check_rss)
+        write_if_valid("krcert-notice.xml", titles_only_rss(fetch(KRCERT)), check_rss)
         status["krcert"] = "ok"
     except Exception as e:
         status["krcert"] = "failed: %s" % e
