@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T05:24:27Z",
+ "generated_at": "2026-12-24T05:36:39Z",
  "files": {
   "krcert-notice.xml": {
-   "sha256": "0ee5866ce4bb9de65aa086b119976a2872f94a9222d48773488b0b3b8e0b0afb",
-   "bytes": 30690
+   "sha256": "8bc6f5b6d8e6de610de06f551977bc02a5059010edb91f77ec1527a41f3729a1",
+   "bytes": 2304
   },
   "malwarebazaar-recent.csv": {
-   "sha256": "205713d3aeb4907956a4f222a3d7795daf2d3df9b819c2e0adb2bc454c4facf3",
-   "bytes": 712437
+   "sha256": "fd6da3c2048cd7970860d3e3d264009c0ae330da298d3673253513af1f8b2da3",
+   "bytes": 714252
   },
   "news.json": {
-   "sha256": "735eb311a9dd11e010bc7e25061d79934a3c7fbd4c311b14f421260fd80ade49",
+   "sha256": "e0dc096f283230279835ae199c8115eb8c924357f9e95244b4931c4cc62eb7a0",
    "bytes": 3140
   },
   "review.json": {
@@ -19,8 +19,8 @@
    "bytes": 4916
   },
   "urlhaus-recent.csv": {
-   "sha256": "6315fc7389876831dc819f0a6e8f51fc3b2d03cebd2bd37e9d65ade1a58dfd59",
-   "bytes": 5243370
+   "sha256": "df5819def28518bee27e49b47b88b852c7ac312f06ba610653718f53a47c38f2",
+   "bytes": 5243364
   }
  },
  "status": {
