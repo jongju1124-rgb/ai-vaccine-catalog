@@ -1,14 +1,105 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T05:36:38Z",
+ "generated_at": "2026-12-24T05:40:31Z",
  "items": [
+  {
+   "date": "2026-12-23",
+   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-23)",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a9070813558bd59d080b0",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-22",
+   "title": "VMware 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a513698358ed962f5e521",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Keycloak 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a50b898358ed962f5e51b",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-22",
+   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-22)",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b293ef09a70e7994b7f2213",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": true
+  },
+  {
+   "date": "2026-12-21",
+   "title": "F5 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b288a6a98358ed962f5bbc1",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Ascensio System 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b28728198358ed962f5b9dd",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Node.js 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24f0d798358ed962f5a6ea",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-18",
+   "title": "SonicWall 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24f09198358ed962f5a6d9",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Fortinet 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24d37e98358ed962f5490a",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-18",
+   "title": "PHP 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24d36798358ed962f548b8",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
   {
    "date": "2026-11-03",
    "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure within two years",
    "link": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-11-03",
@@ -16,7 +107,8 @@
    "link": "https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-09-28",
@@ -24,7 +116,8 @@
    "link": "https://www.ncsc.gov.uk/news/exploitation-of-vulnerabilities-affecting-citrix-netscaler-adc-and-citrix-netscaler-gateway",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-09-15",
@@ -32,7 +125,8 @@
    "link": "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-08-04",
@@ -40,7 +134,8 @@
    "link": "https://www.ncsc.gov.uk/news/ncsc-statement-in-response-to-recent-incidents-resulting-from-frontier-ai-evaluations",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-07-23",
@@ -48,7 +143,8 @@
    "link": "https://www.ncsc.gov.uk/news/uk-and-partners-expose-russian-state-supported-actors-for-new-zero-click-phishing-campaign",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2026-06-22",
@@ -56,7 +152,8 @@
    "link": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2025-05-07",
@@ -64,7 +161,8 @@
    "link": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2024-01-24",
@@ -72,7 +170,8 @@
    "link": "https://www.ncsc.gov.uk/report/impact-of-ai-on-cyber-threat",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   },
   {
    "date": "2022-05-04",
@@ -80,12 +179,13 @@
    "link": "https://www.ncsc.gov.uk/report/threat-report-on-application-stores",
    "source": "NCSC (UK)",
    "lang": "en",
-   "licence": "OGL-3.0"
+   "licence": "OGL-3.0",
+   "phone": true
   }
  ],
  "sources": {
   "ncsc-news": "ok (6)",
   "ncsc-reports": "ok (4)",
-  "krcert": "off: reuse terms not confirmed"
+  "krcert": "ok (10)"
  }
 }
