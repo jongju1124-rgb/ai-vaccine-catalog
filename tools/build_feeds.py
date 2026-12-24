@@ -192,13 +192,16 @@ def review(status):
 #        (https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions).
 #  kisa / cisa: no reuse terms found for commercial use, so they stay off until a person decides.
 NEWS_SOURCES = [
-    {"id": "ncsc-news", "name": "NCSC (UK)", "lang": "en", "enabled": True,
+    # every_item: keep items that miss the phone/AI topics too (flagged phone=false, shown after the rest).
+    # tz: hours east of UTC used to turn a feed time into the source's own calendar date.
+    {"id": "ncsc-news", "name": "NCSC (UK)", "lang": "en", "enabled": True, "every_item": False, "tz": 0,
      "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
      "hosts": ["www.ncsc.gov.uk"], "licence": "OGL-3.0"},
-    {"id": "ncsc-reports", "name": "NCSC (UK)", "lang": "en", "enabled": True,
+    {"id": "ncsc-reports", "name": "NCSC (UK)", "lang": "en", "enabled": True, "every_item": False, "tz": 0,
      "url": "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
      "hosts": ["www.ncsc.gov.uk"], "licence": "OGL-3.0"},
-    {"id": "krcert", "name": "KISA KrCERT", "lang": "ko", "enabled": False,
+    # Turned on 2026-12-24 at the owner's choice; commercial reuse terms still to be confirmed before release.
+    {"id": "krcert", "name": "KISA", "lang": "ko", "enabled": True, "every_item": True, "tz": 9,
      "url": KRCERT, "hosts": ["knvd.krcert.or.kr"], "licence": "unconfirmed"},
 ]
 NEWS_TOPICS = re.compile(
@@ -223,13 +226,17 @@ def clean_title(t):
     return t
 
 
-def rss_date(item):
+def rss_date(item, tz=0):
     import email.utils
+    import datetime
     for tag in ("pubDate", "{http://purl.org/dc/elements/1.1/}date", "updated", "published"):
         el = item.find(tag)
         if el is not None and el.text:
             try:
-                return time.strftime("%Y-%m-%d", email.utils.parsedate_to_datetime(el.text.strip()).utctimetuple())
+                d = email.utils.parsedate_to_datetime(el.text.strip())
+                if d.tzinfo is None:
+                    return d.strftime("%Y-%m-%d")
+                return d.astimezone(datetime.timezone(datetime.timedelta(hours=tz))).strftime("%Y-%m-%d")
             except Exception:
                 m = re.match(r"(\d{4}-\d{2}-\d{2})", el.text.strip())
                 if m:
@@ -250,17 +257,18 @@ def news(status):
             for it in root.findall(".//item"):
                 title = clean_title((it.findtext("title") or ""))
                 link = (it.findtext("link") or "").strip()
-                date = rss_date(it)
+                date = rss_date(it, src.get("tz", 0))
                 u = urlparse(link)
                 if not title or not date or u.scheme != "https" or u.hostname not in src["hosts"]:
                     continue
-                if not NEWS_TOPICS.search(title + " " + (it.findtext("description") or "")[:600]):
+                phone = bool(NEWS_TOPICS.search(title + " " + (it.findtext("description") or "")[:600]))
+                if not phone and not src.get("every_item"):
                     continue
                 if link in seen:
                     continue
                 seen.add(link)
                 items.append({"date": date, "title": title, "link": link, "source": src["name"],
-                              "lang": src["lang"], "licence": src["licence"]})
+                              "lang": src["lang"], "licence": src["licence"], "phone": phone})
                 n += 1
             per[src["id"]] = "ok (%d)" % n
         except Exception as e:
