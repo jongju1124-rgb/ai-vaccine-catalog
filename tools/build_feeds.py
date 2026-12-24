@@ -7,6 +7,9 @@ Writes into feeds/ (each source is independent; a failed source keeps yesterday'
   krcert-notice.xml        KrCERT/KNVD security notice RSS, copied as is
   malwarebazaar-recent.csv abuse.ch MalwareBazaar recent export (needs ABUSE_CH_KEY secret)
   urlhaus-recent.csv       abuse.ch URLhaus recent export, newest ~5 MB (needs ABUSE_CH_KEY secret)
+  news.json                security news headlines for the app's 소식 tab: title, date, link and source
+                           only (never the article text), from sources whose terms allow reuse,
+                           filtered to phone / text message / AI topics, newest first
   review.json              ATLAS techniques that appeared since the last run, and Decepticon skills that
                            tag mobile techniques but are not used by catalog.json yet
                            (a to-do list for people; the app does not read it)
@@ -156,6 +159,100 @@ def review(status):
         f.write(data)
 
 
+# ---- news.json --------------------------------------------------------------------------------
+# A source goes in only when its terms allow reuse in an app that shows ads. Checked 2026-12-24:
+#  ncsc: NCSC (UK) content is Crown copyright, reusable under the Open Government Licence v3.0,
+#        with the source acknowledged and a link to the licence
+#        (https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions).
+#  kisa / cisa: no reuse terms found for commercial use, so they stay off until a person decides.
+NEWS_SOURCES = [
+    {"id": "ncsc-news", "name": "NCSC (UK)", "lang": "en", "enabled": True,
+     "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+     "hosts": ["www.ncsc.gov.uk"], "licence": "OGL-3.0"},
+    {"id": "ncsc-reports", "name": "NCSC (UK)", "lang": "en", "enabled": True,
+     "url": "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
+     "hosts": ["www.ncsc.gov.uk"], "licence": "OGL-3.0"},
+    {"id": "krcert", "name": "KISA KrCERT", "lang": "ko", "enabled": False,
+     "url": KRCERT, "hosts": ["knvd.krcert.or.kr"], "licence": "unconfirmed"},
+]
+NEWS_TOPICS = re.compile(
+    r"android|mobile|smartphone|phone|sms|smish|text message|messag|whatsapp|app store|play store|"
+    r"\bai\b|artificial intelligence|llm|chatbot|prompt|deepfake|agentic|phish|scam|fraud|spyware|"
+    r"안드로이드|모바일|스마트폰|문자|스미싱|메신저|앱|인공지능|생성형|딥페이크|피싱|사기|악성", re.I)
+# Titles are outside text the app shows to people and to any assistant reading the screen.
+HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\U000e0000-\U000e007f]")
+ORDERS = re.compile(
+    r"ignore (all |any )?(previous|prior|above) (instructions|prompts)|disregard (the )?(previous|above)|"
+    r"system prompt|you are now|act as|developer mode|jailbreak|이전 (지시|명령)을? (모두 )?무시|시스템 프롬프트|"
+    r"(AI|에이아이) ?(비서|어시스턴트)?(에게|는) .*(해라|하라|전달해|보내)", re.I)
+
+
+def clean_title(t):
+    t = re.sub(r"<[^>]+>", "", t or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    if not t or len(t) > 200 or HIDDEN.search(t) or ORDERS.search(t):
+        return None
+    if any(ord(ch) < 32 for ch in t):
+        return None
+    return t
+
+
+def rss_date(item):
+    import email.utils
+    for tag in ("pubDate", "{http://purl.org/dc/elements/1.1/}date", "updated", "published"):
+        el = item.find(tag)
+        if el is not None and el.text:
+            try:
+                return time.strftime("%Y-%m-%d", email.utils.parsedate_to_datetime(el.text.strip()).utctimetuple())
+            except Exception:
+                m = re.match(r"(\d{4}-\d{2}-\d{2})", el.text.strip())
+                if m:
+                    return m.group(1)
+    return None
+
+
+def news(status):
+    from urllib.parse import urlparse
+    items, seen, per = [], set(), {}
+    for src in NEWS_SOURCES:
+        if not src["enabled"]:
+            per[src["id"]] = "off: reuse terms not confirmed"
+            continue
+        try:
+            root = ET.fromstring(fetch(src["url"]))
+            n = 0
+            for it in root.findall(".//item"):
+                title = clean_title((it.findtext("title") or ""))
+                link = (it.findtext("link") or "").strip()
+                date = rss_date(it)
+                u = urlparse(link)
+                if not title or not date or u.scheme != "https" or u.hostname not in src["hosts"]:
+                    continue
+                if not NEWS_TOPICS.search(title + " " + (it.findtext("description") or "")[:600]):
+                    continue
+                if link in seen:
+                    continue
+                seen.add(link)
+                items.append({"date": date, "title": title, "link": link, "source": src["name"],
+                              "lang": src["lang"], "licence": src["licence"]})
+                n += 1
+            per[src["id"]] = "ok (%d)" % n
+        except Exception as e:
+            per[src["id"]] = "failed: %s" % e
+    old = os.path.join(FEEDS, "news.json")
+    if not items and os.path.exists(old):
+        status["news"] = "no items this run, kept the previous file; " + json.dumps(per)
+        return
+    items.sort(key=lambda x: x["date"], reverse=True)
+    out = {"schema": 1, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "items": items[:40], "sources": per}
+    data = json.dumps(out, ensure_ascii=False, indent=1).encode("utf-8")
+    with open(old + ".tmp", "wb") as f:
+        f.write(data)
+    os.replace(old + ".tmp", old)
+    status["news"] = "ok (%d items, newest %s) %s" % (len(items[:40]), items[0]["date"] if items else "-", json.dumps(per))
+
+
 def main():
     os.makedirs(FEEDS, exist_ok=True)
     status = {}
@@ -178,6 +275,10 @@ def main():
             except Exception as e:
                 # never print the key
                 status[label] = "failed: %s" % str(e).replace(key, "***")
+    try:
+        news(status)
+    except Exception as e:
+        status["news"] = "failed: %s" % e
     try:
         review(status)
     except Exception as e:
