@@ -1,11 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T01:48:05Z",
+ "generated_at": "2026-12-29T23:29:35Z",
  "items": [
+  {
+   "date": "2026-12-29",
+   "title": "Webmin 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b3351bb73aae8467f244943",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
   {
    "date": "2026-12-29",
    "title": "MongoDB 제품 보안 업데이트 권고",
    "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b330d7c73aae8467f2441ad",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-29",
+   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-29)",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b32797017ea0aa85f60aa62",
    "source": "KISA",
    "lang": "ko",
    "licence": "unconfirmed",
@@ -69,24 +87,6 @@
    "date": "2026-12-21",
    "title": "F5 제품 보안 업데이트 권고",
    "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b288a6a98358ed962f5bbc1",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-21",
-   "title": "Ascensio System 제품 보안 업데이트 권고",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b28728198358ed962f5b9dd",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-18",
-   "title": "Node.js 제품 보안 업데이트 권고",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b24f0d798358ed962f5a6ea",
    "source": "KISA",
    "lang": "ko",
    "licence": "unconfirmed",
