@@ -1,7 +1,61 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T23:32:46Z",
+ "generated_at": "2026-12-31T23:28:45Z",
  "items": [
+  {
+   "date": "2026-12-31",
+   "title": "Linux 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b3620eb73aae8467f247a1e",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Glibc 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b36208473aae8467f247a15",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Langfuse 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b36202f73aae8467f247a0b",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-31",
+   "title": "UniFi OS 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b36200373aae8467f247a07",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Apache Perl 제품 보안 업데이트 권고",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b361f9673aae8467f247a01",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
+  {
+   "date": "2026-12-31",
+   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-31)",
+   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b351c70a7b301cd7910efa6",
+   "source": "KISA",
+   "lang": "ko",
+   "licence": "unconfirmed",
+   "phone": false
+  },
   {
    "date": "2026-12-30",
    "title": "PgBouncer 제품 보안 업데이트 권고",
@@ -33,60 +87,6 @@
    "date": "2026-12-29",
    "title": "MongoDB 제품 보안 업데이트 권고",
    "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b330d7c73aae8467f2441ad",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-29",
-   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-29)",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b32797017ea0aa85f60aa62",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-28",
-   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-28)",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b3127f0c9666973484ec410",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-24",
-   "title": "ServiceNow 제품 보안 업데이트 권고",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2cb30973aae8467f23eed7",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": true
-  },
-  {
-   "date": "2026-12-23",
-   "title": "美 CISA 발표 주요 Exploit 정보공유(Update. 2026-12-23)",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a9070813558bd59d080b0",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-22",
-   "title": "VMware 제품 보안 업데이트 권고",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a513698358ed962f5e521",
-   "source": "KISA",
-   "lang": "ko",
-   "licence": "unconfirmed",
-   "phone": false
-  },
-  {
-   "date": "2026-12-22",
-   "title": "Keycloak 제품 보안 업데이트 권고",
-   "link": "https://knvd.krcert.or.kr/info/vuln/notice/detail?id=6b2a50b898358ed962f5e51b",
    "source": "KISA",
    "lang": "ko",
    "licence": "unconfirmed",
